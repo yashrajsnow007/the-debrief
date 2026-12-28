@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="THE DEBRIEF is a tool for expressing my thoughts and ideas about the world around me."
+    />
+    <meta name="theme-color" content="#101111" />
+    <title>THE DEBRIEF — Clarity in hindsight</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <a class="wordmark" href="#" aria-label="The Debrief home">THE DEBRIEF</a>
+      <span class="publication-label">INDEPENDENT PUBLICATION</span>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#latest" data-nav-category="All">Essays</a>
+        <a class="nav-link" href="#latest" data-nav-category="Politics &amp; society">Politics</a>
+        <a class="nav-link" href="#latest" data-nav-category="Culture">Culture</a>
+        <a class="nav-link" href="#latest" data-nav-category="Music">Music</a>
+        <a class="nav-link" href="#latest" data-nav-category="History">History</a>
+        <a class="nav-link" href="#latest" data-nav-category="Technology">Technology</a>
+        <a class="nav-link" href="#about">About</a>
+      </nav>
+    </header>
+
+    <main id="app">
+      <section class="hero">
+        <div class="hero-art" role="img" aria-label="A lone figure looking out over a city at dusk">
+          <img
+            src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&amp;fit=crop&amp;w=2000&amp;q=85"
+            alt=""
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Connecting the dots in retrospect</p>
+          <h1>Clarity in<br /><em>hindsight.</em></h1>
+          <p class="hero-description">
+            THE DEBRIEF is a tool for expressing my thoughts and ideas about the world around me.
+            Looking beyond what happened to understand why it happened, how it connects, and what it means.
+            ~ YRC
+            
+          </p>
+          <a class="text-link" href="#featured">Read the featured essay <span aria-hidden="true">↘</span></a>
+        </div>
+      </section>
+
+      <section class="featured-section" id="featured" aria-labelledby="featured-heading">
+        <div class="section-topline">
+          <p class="eyebrow" id="featured-heading"><span class="eyebrow-line"></span> The featured essay · History</p>
+          <span class="muted-label">EDITOR'S PICK · 9 MIN READ</span>
+        </div>
+        <a class="featured-card" href="#/post/the-weight-of-the-past">
+          <div class="feature-art">
+            <img
+              src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+              alt="A large assembly hall seen from above"
+              loading="lazy"
+            />
+          </div>
+          <div class="featured-copy">
+            <span class="category-label">HISTORY</span>
+            <h2>The weight<br />of the past</h2>
+            <p>
+              The past is never as distant as it looks. A closer reading of the histories that
+              continue to shape the choices we make today.
+            </p>
+            <span class="article-meta">MAYA ELLIS <span>·</span> DECEMBER 18, 2026</span>
+            <span class="round-arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+      </section>
+
+      <section class="latest-section" id="latest" aria-labelledby="latest-heading">
+        <div class="latest-heading-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Ideas, events, and their aftermath</p>
+            <h2 class="section-heading" id="latest-heading">The <em>latest</em></h2>
+          </div>
+          <label class="search-box">
+            <span class="visually-hidden">Search stories</span>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search" type="search" placeholder="Search essays..." autocomplete="off" />
+            <kbd>/</kbd>
+          </label>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter stories by category">
+          <button class="filter-chip selected" type="button" data-category="All">All essays</button>
+          <button class="filter-chip" type="button" data-category="Politics &amp; society">Politics &amp; society</button>
+          <button class="filter-chip" type="button" data-category="Culture">Culture</button>
+          <button class="filter-chip" type="button" data-category="Music">Music</button>
+          <button class="filter-chip" type="button" data-category="History">History</button>
+          <button class="filter-chip" type="button" data-category="Technology">Technology</button>
+        </div>
+        <div class="article-grid" id="article-grid" aria-live="polite"></div>
+        <p class="empty-state" id="empty-state" hidden>No essays found. Try another search or category.</p>
+      </section>
+
+      <section class="about-section" id="about">
+        <figure class="about-portrait">
+          <img
+            src="/images/yashraj-chaturvedi.png"
+            alt="Portrait of Yashraj Chaturvedi"
+            width="566"
+            height="572"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> The Debrief</p>
+          <h2>Connecting the dots<br /><em>in retrospect.</em></h2>
+        </div>
+        <div class="about-copy">
+          <p>
+            I'm Yashraj Chaturvedi, an independent writer interested in politics, history, culture, music and geopolitics. I write to explore ideas, question perspectives, and make sense of the world around us.
+            Through The Debrief, I hope to explore perspectives, revisit overlooked histories, and engage with questions that deserve more than a passing glance.
+          </p>
+          <nav class="about-links" aria-label="Yashraj Chaturvedi on social media">
+            <a href="https://x.com/YashrajChaturv6" target="_blank" rel="noopener noreferrer">
+              X / Twitter <span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://substack.com/@yashrajchaturvedi" target="_blank" rel="noopener noreferrer">
+              Substack <span aria-hidden="true">↗</span>
+            </a>
+          </nav>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark footer-wordmark" href="#">THE DEBRIEF</a>
+      <p>Clarity in hindsight.</p>
+      <a href="#top" class="back-top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
