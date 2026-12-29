@@ -641,6 +641,46 @@ h2 em {
   color: var(--accent);
 }
 
+.reader-share {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: -18px 0 34px;
+}
+
+.share-button {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid #625746;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.share-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.share-button span {
+  color: var(--accent);
+}
+
+.share-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
 .reader-art {
   height: clamp(230px, 42vw, 380px);
   margin: 0 0 42px;

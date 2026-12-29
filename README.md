@@ -43,6 +43,10 @@ their status is `published`. The allow-list and row-level security policies
 enforce editor permissions in Postgres; hiding the editor route is not used as
 an access control.
 
+Article pages include a Share button that uses the device's native share sheet
+when available and otherwise copies the essay link. The site icon and web app
+manifest provide browser-tab and home-screen shortcut icons.
+
 ## Run locally
 
 ```sh

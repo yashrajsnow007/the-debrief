@@ -313,12 +313,52 @@ function renderArticle(slug) {
       <h1>${escapeHtml(post.title)}</h1>
       <p class="reader-excerpt">${escapeHtml(post.excerpt)}</p>
       <p class="reader-meta">${escapeHtml(post.author.toUpperCase())} <span>·</span> ${escapeHtml(dateFor(post).toUpperCase())} <span>·</span> ${escapeHtml(readTimeFor(post).toUpperCase())}</p>
+      <div class="reader-share">
+        <button class="share-button" type="button">
+          <span aria-hidden="true">↗</span> Share
+        </button>
+        <p class="share-status" role="status" aria-live="polite"></p>
+      </div>
       <figure class="reader-art">
         ${post.image ? `<img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.imageAlt)}" />` : ""}
       </figure>
       <div class="reader-body">${bodyHtmlFor(post)}</div>
     </article>
   `;
+
+  const shareButton = document.querySelector(".share-button");
+  const shareStatus = document.querySelector(".share-status");
+  shareButton.addEventListener("click", async () => {
+    const shareData = {
+      title: post.title,
+      text: post.excerpt,
+      url: window.location.href
+    };
+    shareStatus.textContent = "";
+
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share(shareData);
+        shareStatus.textContent = "Thanks for sharing.";
+        return;
+      } catch (error) {
+        if (error?.name === "AbortError") {
+          return;
+        }
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareData.url);
+      shareStatus.textContent = "Link copied to clipboard.";
+    } catch {
+      const link = window.prompt("Copy this link to share the essay:", shareData.url);
+      shareStatus.textContent = link === null
+        ? "Sharing was cancelled."
+        : "Copy the link from the prompt to share this essay.";
+    }
+  });
+
   window.scrollTo(0, 0);
 }
 
